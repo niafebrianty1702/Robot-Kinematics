@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from diffdrive.kinematics import forward, integrate_pose
+from diffdrive.kinematics import forward, integrate_pose, inverse
 
 L = 0.30  # jarak antar-roda (m)
 
@@ -24,3 +24,28 @@ def test_integrasi_seperempat_lingkaran():
     for _ in range(1000):  # w = pi/2 rad/s selama 1 s
         x, y, th = integrate_pose(x, y, th, 0.0, math.pi / 2, 0.001)
     assert th == pytest.approx(math.pi / 2, abs=1e-6)
+
+def test_inverse_maju_lurus():
+    v_left, v_right = inverse(0.5, 0.0, L)
+    assert v_left == pytest.approx(0.5)
+    assert v_right == pytest.approx(0.5)
+
+
+def test_inverse_putar_di_tempat():
+    v_left, v_right = inverse(0.0, 1.0, L)
+    assert v_left == pytest.approx(-0.15)
+    assert v_right == pytest.approx(0.15)
+
+
+def test_inverse_belok_kiri():
+    v_left, v_right = inverse(0.4, 0.5, L)
+    assert v_left == pytest.approx(0.325)
+    assert v_right == pytest.approx(0.475)
+
+
+def test_inverse_kebalikan_forward():
+    v, w = 0.35, -0.8
+    v_left, v_right = inverse(v, w, L)
+    v2, w2 = forward(v_left, v_right, L)
+    assert v2 == pytest.approx(v)
+    assert w2 == pytest.approx(w)
