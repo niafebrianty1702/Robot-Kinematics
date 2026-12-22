@@ -9,6 +9,11 @@ def forward(v_left: float, v_right: float, wheel_base: float) -> tuple[float, fl
     w = (v_right - v_left) / wheel_base
     return v, w
 
+def inverse(v: float, w: float, wheel_base: float) -> tuple[float, float]:
+    """Kecepatan linier v (m/s) dan sudut w (rad/s) -> kecepatan roda kiri/kanan (m/s)."""
+    v_left = v - w * wheel_base / 2.0
+    v_right = v + w * wheel_base / 2.0
+    return v_left, v_right
 
 def integrate_pose(x: float, y: float, theta: float, v: float, w: float, dt: float) -> tuple[float, float, float]:
     """Perbarui pose (x, y, theta) dengan integrasi Euler selama dt detik."""
