@@ -67,3 +67,9 @@ def test_saturasi_kecepatan_negatif():
     v_left, v_right = saturate(-0.5, 1.0, 0.8)
     assert v_left == pytest.approx(-0.4)
     assert v_right == pytest.approx(0.8)
+
+@pytest.mark.parametrize("v_max", [0, -1, -5])
+def test_saturate_rejects_non_positive_v_max(v_max):
+    with pytest.raises(ValueError, match="v_max harus lebih besar dari 0"):
+        saturate(2.0, 4.0, v_max)
+
