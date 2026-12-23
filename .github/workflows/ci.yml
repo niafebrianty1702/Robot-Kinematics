@@ -23,3 +23,20 @@ jobs:
         run: ruff check .
       - name: Unit test (pytest)
         run: pytest -v
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instal dependensi
+        run: pip install -r requirements-dev.txt pytest-cov
+      - name: Pytest dengan coverage
+        run: pytest --cov=diffdrive --cov-report=term --cov-report=html
+      - name: Unggah laporan coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: htmlcov/
